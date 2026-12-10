@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RT-AIDSIA 2027 Conference</title>
+<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration, payment, brochure, publication, organising committee, venue and contact. Deep blue animated header with the university logo, a live countdown and a network drawing, a campus gate photo, white sections below. A one-page academic conference site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+/* VOICE formal academic occasion, calm and clear
+   IDEA a printed conference call-for-papers poster from a university department
+   PICTURE a network: AI and data science at the centre, joined to the fields it serves
+   COLOUR oxford blue band, white panels, magenta for what matters
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT university strip, title band with facts and countdown, network full width; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0d1530,#e6eaf5);--soft:light-dark(#4a5470,#a9b2cc);--band:light-dark(#0b1f4b,#0b1a40);--panel:light-dark(#f2f4f9,#0e1a3a);--line:light-dark(#d9deea,#22305a);--acc:light-dark(#d10f58,#ff4f8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px;text-wrap:balance}
+h2::after{content:"";display:block;width:48px;height:3px;background:var(--acc);margin-top:12px;border-radius:2px;transform-origin:left;transition:transform .7s ease .2s}
+.rv h2::after,h2.rv::after{transform:scaleX(0)}.rv.in h2::after,h2.rv.in::after{transform:scaleX(1)}
+h3{font-size:19px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tba{color:var(--acc);font-weight:600;white-space:nowrap}
+section p,footer .foot p{text-align:justify;text-justify:inter-word}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 12px 28px -14px rgba(11,31,75,.35);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.in.done{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.lift.in:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--band);color:#fff;border-bottom:1px solid rgba(255,255,255,.12);transition:box-shadow .3s}
+.nav.sh{box-shadow:0 6px 20px -8px rgba(0,0,0,.45)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px "Red Hat Display",sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:2px;transition:transform .6s}
+.brand:hover img{transform:rotate(360deg)}
+.links{display:flex;gap:4px 18px;overflow-x:auto;scrollbar-width:none}
+.links a{position:relative;flex:none;text-decoration:none;font-size:15px;opacity:.8;padding:10px 0;min-height:44px;display:flex;align-items:center;transition:opacity .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:#ff7aa8;transform:scaleX(0);transition:transform .3s}
+.links a:hover,.links a:focus-visible,.links a.on{opacity:1}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:#ff7aa8;width:0}
+@media(max-width:600px){.links{width:100%}}
+</style>
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="img/logo.png" alt="">RT-AIDSIA 2027</a>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#objectives">Objectives</a><a href="#eligibility">Eligibility</a><a href="#dates">Dates</a><a href="#submission">Submission</a><a href="#committee">Committee</a><a href="#venue">Venue</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="prog" id="prog"></div>
+</nav>
+
+<style>
+.hero{position:relative;background:var(--band);color:#fff;padding-bottom:0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 50% at 80% 20%,rgba(209,15,88,.28),transparent 70%),radial-gradient(35% 45% at 10% 90%,rgba(80,130,255,.22),transparent 70%);animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-6%,4%) scale(1.08)}}
+.hero .wrap{position:relative}
+.uni{display:flex;align-items:center;gap:16px 20px;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid rgba(255,255,255,.18)}
+.uni .logo{width:76px;height:76px;flex:none;background:#fff;border-radius:50%;padding:4px;object-fit:contain}
+.uni .naac{width:86px;flex:none;margin-left:auto;background:#fff;border-radius:8px;padding:4px}
+.uni b{display:block;font:800 clamp(17px,2vw,22px)/1.2 "Red Hat Display",sans-serif}
+.uni span{color:#c9d2ec;font-size:15px}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.kicker{font-weight:600;color:#ffb3cd;margin:0 0 14px;line-height:1.45}
+.tdn{color:#fff;font-weight:800;letter-spacing:.01em}
+.hero h1{font-size:clamp(30px,4.2vw,52px);line-height:1.05;text-wrap:balance}
+.acr{position:relative;display:inline-block;margin-top:16px;font:800 clamp(22px,2.6vw,30px) "Red Hat Display",sans-serif;background:#d10f58;color:#fff;padding:4px 14px;border-radius:4px;overflow:hidden}
+.acr::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 4.5s ease-in-out 1.2s infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts{margin:0;display:grid;gap:12px;border-left:2px solid rgba(255,255,255,.25);padding-left:20px}
+.facts dt{font-size:14px;color:#b9c4e4}
+.facts dd{margin:0 0 4px;font-weight:600}
+.facts .big{font:800 clamp(22px,2.4vw,28px) "Red Hat Display",sans-serif;white-space:nowrap}
+.cd{display:flex;gap:8px}
+.cd div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 0;width:62px;text-align:center}
+.cd b{display:block;font:800 22px/1.1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:#b9c4e4}
+.in1{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hfig{position:relative;height:clamp(300px,34vw,380px);margin-top:28px}
+.hfig svg{position:absolute;inset:0;width:100%;height:100%}
+.hfig text{font:600 14px "Red Hat Text",sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1f4b;stroke-width:5px}
+.flow{stroke-dasharray:3 9;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 3s ease-out infinite}
+@keyframes halo{from{transform:scale(1);opacity:.55}to{transform:scale(1.7);opacity:0}}
+.node{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.blink{animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.uni{flex-wrap:wrap}.uni .logo{width:60px;height:60px}.uni .naac{width:70px}.cd div{width:56px}}
+</style>
+<style>
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font:600 15px "Red Hat Text",sans-serif;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn.go{background:#d10f58;color:#fff}
+.btn.go:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(209,15,88,.7)}
+.btn.out{border-color:rgba(255,255,255,.5);color:#fff}
+.btn.out:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn.soon{border:1.5px dashed currentColor;opacity:.65;cursor:default}
+.btn.soon small{font-size:12px;font-weight:500}
+.btn:focus-visible{outline:3px solid #ff7aa8;outline-offset:2px}
+</style>
+<header class="band hero" id="home">
+  <div class="wrap">
+    <div class="uni in1">
+      <img class="logo" src="img/logo.png" alt="Pt. Ravishankar Shukla University logo">
+      <div><b>Pt. Ravishankar Shukla University, Raipur (C.G.)</b><span>A State Government University · Accredited ‘A+’ Grade by NAAC</span></div>
+      <img class="naac" src="img/naac.png" alt="NAAC accredited with grade A+">
+    </div>
+    <div class="top">
+      <div>
+        <p class="kicker in1 d1">School of Studies in Computer Science &amp; IT<br>organises a <b class="tdn">Three-Day National Conference</b> on</p>
+        <h1 class="in1 d2">Recent Trends in Artificial Intelligence and Data Science with Interdisciplinary Applications</h1>
+        <span class="acr in1 d3">RT-AIDSIA 2027</span>
+        <div class="cta in1 d4" id="cta"></div>
+      </div>
+      <dl class="facts in1 d5">
+        <dt>Dates</dt>
+        <dd class="big">4 to 6 February 2027</dd>
+        <dt>Venue</dt>
+        <dd>Seminar Hall, School of Studies in Computer Science &amp; IT, PRSU, Raipur</dd>
+        <dt id="cdl">Countdown</dt>
+        <dd><div class="cd" id="cd"><div><b id="cD">0</b><span>days</span></div><div><b id="cH">0</b><span>hours</span></div><div><b id="cM">0</b><span>min</span></div><div><b id="cS">0</b><span>sec</span></div></div></dd>
+      </dl>
+    </div>
+    <div class="hfig" aria-label="Diagram: artificial intelligence and data science at the centre, linked to application fields"><svg id="net" role="img"></svg></div>
+  </div>
+</header>
+
+<style>
+.note{background:var(--panel);border-bottom:1px solid var(--line);padding-block:14px}
+.note p{margin:0;max-width:none;font-size:15px;color:var(--soft)}
+.note b{color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
+</style>
+<div class="band note"><div class="wrap"><p><span class="dot blink"></span><b>Notice:</b> the paper submission link and payment details will be published on this page soon.</p></div></div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.card h3{margin-bottom:10px}
+.photo{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(11,31,75,.45)}
+.photo img{width:100%;height:auto;transition:transform 1.2s ease}
+.photo:hover img{transform:scale(1.04)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.stats div{border-top:2px solid var(--acc);padding-top:8px}
+.stats b{display:block;font:800 clamp(24px,2.6vw,32px) "Red Hat Display",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:var(--soft)}
+.dept{margin-top:32px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about">
+  <div class="wrap two">
+    <div>
+      <h2 class="rv">About the University</h2>
+      <p class="rv">The University is named after Pt. Ravishankar Shukla, the first Chief Minister of Madhya Pradesh, and was constituted in Raipur in 1964. It is one of the largest and the oldest universities in Chhattisgarh. Its alumni work at national and international level in political, administrative, educational, cultural, economic and industrial sectors.</p>
+      <div class="stats rv">
+        <div><b>1964</b><span>Year constituted</span></div>
+        <div><b data-to="300.16" data-dp="2">300.16</b><span>Acres of campus</span></div>
+        <div><b data-to="30" data-dp="0">30</b><span>Teaching departments</span></div>
+      </div>
+      <div class="card dept lift rv">
+        <h3>About the Department</h3>
+        <p>The School of Studies in Computer Science &amp; IT was established in 1992 under the aegis of the University and with the support of UGC. It works as an academic department of the University and also provides the central computing facility.</p>
+        <p style="margin:0">The Department currently runs the Master of Computer Applications (MCA) full-time programme, the Master of Science in Information Technology (M.Sc. IT) full-time programme, and Ph.D.</p>
+      </div>
+    </div>
+    <figure class="photo rv">
+      <img src="img/gate.jpg" alt="Entrance gate of Pt. Ravishankar Shukla University, Raipur" width="1400" height="788">
+    </figure>
+  </div>
+</section>
+
+<style>
+.orgs{background:var(--panel);border-block:1px solid var(--line)}
+.ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.org{background:var(--bg)}
+.org p{margin:0;color:var(--soft)}
+@media(max-width:700px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band orgs" id="anrf">
+  <div class="wrap ogrid">
+    <div class="card org lift rv">
+      <h3>About ANRF</h3>
+      <p>The Anusandhan National Research Foundation (ANRF) is India's apex statutory body set up under the ANRF Act, 2023 to guide and fund research, innovation and entrepreneurship across the country. It replaces the former Science and Engineering Research Board (SERB) and aligns with the National Education Policy (NEP) 2020.</p>
+    </div>
+    <div class="card org lift rv">
+      <h3>About CCOST</h3>
+      <p>The Chhattisgarh Council of Science and Technology (CCOST) is an autonomous state agency in Raipur that promotes scientific research, technology-driven development and science awareness across the state. It was established on 19 January 2001 and works with the Department of Science &amp; Technology, Government of Chhattisgarh, while serving as a nodal agency for the central Department of Science &amp; Technology (DST).</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.track{position:relative;overflow:hidden}
+.track::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.track:hover::before{transform:scaleX(1)}
+.track b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font:800 16px "Red Hat Display",sans-serif;margin-bottom:14px}
+.track h3{margin-bottom:8px}
+.track p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="objectives">
+  <div class="wrap">
+    <h2 class="rv">Objectives of the conference</h2>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
+<style>
+.dates{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.dates li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .3s,background .3s}
+.dates li:hover{padding-inline:12px;background:var(--panel)}
+.dates span{font:700 clamp(18px,2vw,22px) "Red Hat Display",sans-serif}
+.dates em{font-style:normal;font-weight:600;white-space:nowrap}
+.elig{background:var(--panel);border-block:1px solid var(--line)}
+.elist{list-style:none;margin:0;padding:0}
+.elist li{position:relative;padding-left:28px;margin-bottom:10px}
+.elist li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:3px;background:var(--acc);transform:rotate(45deg)}
+</style>
+<section class="band elig" id="eligibility">
+  <div class="wrap two">
+    <div class="rv">
+      <h2>Eligibility</h2>
+      <p>Participants should be:</p>
+      <ul class="elist">
+        <li>Faculty members of ANRF-approved institutions</li>
+        <li>Research scholars</li>
+        <li>Research fellows</li>
+        <li>Working professionals from industry</li>
+      </ul>
+    </div>
+    <div class="card lift rv" style="background:var(--bg)">
+      <h3>Participation</h3>
+      <p style="margin:0">Participants must attend all sessions of the conference. Active engagement in discussions, Q&amp;A sessions and group activities is encouraged.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dates">
+  <div class="wrap two">
+    <div class="rv">
+      <h2>Important dates</h2>
+      <p>Please note the deadlines below and check this page for updates.</p>
+    </div>
+    <ul class="dates rv">
+      <li><span>Digest submission deadline</span><em>20 Jan 2027</em></li>
+      <li><span>Registration deadline</span><em>01 Feb 2027</em></li>
+      <li><span>National Conference</span><em>4 to 6 Feb 2027</em></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.cfp{background:var(--band);color:#fff;position:relative;overflow:hidden}
+.cfp h2,.cfp h3{color:#fff}
+.cfp p{color:#dbe2f4}
+.cfp .tba{color:#ff8fb6}
+.cfp .intro{margin-bottom:28px}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);display:flex;flex-direction:column;gap:12px}
+.sc .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid #ff7aa8;color:#ff7aa8;font:800 16px "Red Hat Display",sans-serif}
+.sc p{margin:0;font-size:15px}
+.sc .btn{align-self:flex-start;margin-top:auto}
+.qr{display:grid;place-items:center;width:132px;aspect-ratio:1;border:2px dashed rgba(255,255,255,.35);border-radius:10px;font-size:13px;color:#c9d2ec;text-align:center;padding:10px;background:rgba(255,255,255,.03)}
+.qr img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:6px}
+.qrw{width:132px;aspect-ratio:1}
+.pub{margin-top:28px;padding:20px 24px;border:1px solid rgba(255,255,255,.18);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.pub p{margin:0}
+@media(max-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cfp" id="submission">
+  <div class="wrap">
+    <div class="intro rv">
+      <h2>Paper submission and registration</h2>
+      <p>Submit your paper using the submission link, then pay the fee and register using the registration link.</p>
+    </div>
+    <div class="sgrid" id="sgrid"></div>
+    <div class="pub rv">
+      <h3>Publication</h3>
+      <p>Accepted papers will be published in a reputed, peer-reviewed journal.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.committee{background:var(--panel);border-block:1px solid var(--line)}
+.lead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.role{background:var(--bg)}
+.role small{display:block;font-weight:600;color:var(--acc);font-size:14px;margin-bottom:6px}
+.role h3{font-size:19px;margin-bottom:4px}
+.role p{margin:0;font-size:15px;color:var(--soft)}
+.secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.work{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.work span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.work span:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.lead2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ctr{text-align:center}
+.ctr small{margin-bottom:14px}
+.ctr .secs{justify-items:center}
+.ctr .work{justify-content:center}
+.ctr p{text-align:center}
+.committee h2{text-align:center}
+.committee h2::after{margin-inline:auto;transform-origin:center}
+@media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr)}.lead2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.secs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band committee" id="committee">
+  <div class="wrap">
+    <h2 class="rv">Organising committee</h2>
+    <div class="lead">
+      <div class="card role lift rv ctr"><small>Patron</small><h3>Prof. Sachchidanand Shukla</h3><p>Vice Chancellor, Pt. Ravishankar Shukla University, Raipur (C.G.)</p></div>
+      <div class="card role lift rv ctr"><small>Convenor (Chair)</small><h3>Dr. V. K. Patle</h3><p>Professor &amp; Head, SoS in CS &amp; IT, PRSU, Raipur (C.G.)</p></div>
+      <div class="card role lift rv ctr"><small>Co-Convenor</small><h3>Dr. Sanjay Kumar</h3><p>Professor &amp; Dean, SoS in CS &amp; IT, PRSU, Raipur (C.G.)</p></div>
+    </div>
+    <div class="lead2">
+      <div class="card role lift rv ctr">
+        <small>Organizing Secretaries</small>
+        <div class="secs">
+          <div><h3>Dr. Deepti Verma</h3><p>Assistant Professor, SoS in CS &amp; IT, PRSU, Raipur (C.G.)</p></div>
+          <div><h3>Mr. Himanshu Thakur</h3><p>Assistant Professor, SoS in CS &amp; IT, PRSU, Raipur (C.G.)</p></div>
+        </div>
+      </div>
+      <div class="card role lift rv ctr">
+        <small>Working Committee</small>
+        <div class="work" id="work"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.vlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.vlist li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px}
+.vlist b{color:var(--soft);font-weight:500}
+.mapbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;padding:10px 18px;border-radius:999px;background:#d10f58;color:#fff;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.mapbtn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(209,15,88,.7)}
+.mapbtn:focus-visible{outline:3px solid #ff7aa8;outline-offset:2px}
+.mapbtn svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media(max-width:480px){.vlist li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band" id="venue">
+  <div class="wrap two">
+    <div class="rv">
+      <h2>Venue</h2>
+      <p><b>Seminar Hall</b><br>School of Studies in Computer Science &amp; IT<br>Pt. Ravishankar Shukla University<br>Raipur, Chhattisgarh</p>
+      <p><a href="https://www.prsu.ac.in/" rel="noopener">www.prsu.ac.in</a></p>
+    </div>
+    <div class="card lift rv">
+      <h3>Reaching Raipur</h3>
+      <ul class="vlist">
+        <li><b>By air</b><span>Swami Vivekananda Airport, Raipur</span></li>
+        <li><b>By rail</b><span>Raipur Junction railway station</span></li>
+      </ul>
+      <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=School+of+Studies+in+Computer+Science+and+IT%2C+Pt.+Ravishankar+Shukla+University%2C+Raipur" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>View on Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--band);color:#fff}
+.contact h2{color:#fff}
+.contact .vlist b{color:#b9c4e4}
+.contact a{color:#fff;text-underline-offset:3px}
+.who{font:800 22px "Red Hat Display",sans-serif;margin:0 0 4px}
+.foot{display:flex;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.15);margin-top:36px;padding-top:20px;font-size:14px;color:#b9c4e4}
+.foot img{width:44px;height:44px;flex:none;background:#fff;border-radius:50%;padding:2px;object-fit:contain}
+.foot p{max-width:none;margin:0}
+.top-btn{position:fixed;right:16px;bottom:16px;z-index:20;width:48px;height:48px;border-radius:50%;border:0;background:#d10f58;color:#fff;font:800 20px "Red Hat Display",sans-serif;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.top-btn.show{opacity:1;transform:none;pointer-events:auto}
+.top-btn:focus-visible{outline:3px solid #ff7aa8;outline-offset:2px}
+</style>
+<footer class="band contact" id="contact">
+  <div class="wrap">
+    <div class="two">
+      <div class="rv">
+        <h2>Contact</h2>
+        <p style="color:#dbe2f4">For queries about papers, registration or the programme, please contact:</p>
+      </div>
+      <div class="rv">
+        <p class="who">Dr. V. K. Patle</p>
+        <p style="color:#dbe2f4">Professor &amp; Head, SoS in CS &amp; IT</p>
+        <ul class="vlist">
+          <li><b>Mobile</b><span><a href="tel:+919993908607">+91 99939 08607</a></span></li>
+          <li><b>Email</b><span><a href="mailto:patlevinod@gmail.com">patlevinod@gmail.com</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot"><img src="img/logo.png" alt=""><p>RT-AIDSIA 2027: National Conference on Recent Trends in Artificial Intelligence and Data Science with Interdisciplinary Applications, 4 to 6 February 2027. School of Studies in Computer Science &amp; IT, Pt. Ravishankar Shukla University, Raipur (C.G.).</p></div>
+  </div>
+</footer>
+<button class="top-btn" id="topBtn" type="button" aria-label="Back to top">↑</button>
+
+<script>
+{
+/* ===== Add links here later. Leave url as "" until ready. qr = image file path, e.g. "img/submit-qr.png" ===== */
+const LINKS={
+  submit:  {url:"", qr:""},
+  payment: {url:"", qr:""},
+  register:{url:"https://scan.page/30QvBE", qr:"img/register-qr.png"},
+  brochure:{url:"RT-AIDSIA2027_Brochure.pdf"}
+};
+
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const btn=(l,label,cls)=>l.url?`<a class="btn ${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${label} →</a>`:`<span class="btn soon" aria-disabled="true">${label} <small>· coming soon</small></span>`;
+const qr=(l,what)=>`<div class="qrw">${l.qr?`<div class="qr"><img src="${esc(l.qr)}" alt="QR code for ${what}"></div>`:`<div class="qr">${what} QR code will be added here</div>`}</div>`;
+
+document.getElementById("cta").innerHTML=btn(LINKS.submit,"Submit paper","go")+btn(LINKS.register,"Register","out")+btn(LINKS.brochure,"Download brochure","out");
+
+const steps=[
+  ["Paper submission","Submit your paper using the submission link or QR code.",btn(LINKS.submit,"Submit paper","go"),qr(LINKS.submit,"Submission")],
+  ["Payment","Pay the registration fee. Fee: <span class=\"tba\">to be announced</span>",btn(LINKS.payment,"Pay fee","go"),qr(LINKS.payment,"Payment")],
+  ["Registration","After payment, complete your registration using the registration link or QR code.",btn(LINKS.register,"Register","go"),qr(LINKS.register,"Registration")],
+  ["Brochure","Download the conference brochure for full details.",btn(LINKS.brochure,"Download brochure","go"),""]
+];
+document.getElementById("sgrid").innerHTML=steps.map((s,i)=>`<div class="card sc lift rv"><span class="n">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p>${s[3]}${s[2]}</div>`).join("");
+
+const obj=[
+  ["Advanced AI Architectures","Generative AI, Agentic AI, Large Language Models (LLMs), Multimodal AI and Explainable AI (XAI)."],
+  ["Modern Machine Learning Paradigms","Deep Learning, Quantum Machine Learning, Federated Learning, Edge AI and AI-driven Predictive Analytics."],
+  ["Interdisciplinary Research and Applications","Integrating AI and Data Science with healthcare, agriculture, education, environmental science, engineering, social sciences and management to address complex real-world challenges through collaborative research and innovative solutions."],
+  ["Data & Digital Systems","Big Data Intelligence and Digital Twins."]
+];
+document.getElementById("tgrid").innerHTML=obj.map((t,i)=>`<div class="card track lift rv"><b>${i+1}</b><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join("");
+
+const work=["Ms. Anita Toppo","Mr. Ramesh Raj","Mr. Mukesh Sinha","Mrs. Harsha Pandey","Ms. Ranu Sao","Ms. Monika Nishad"];
+document.getElementById("work").innerHTML=work.map(w=>`<span>${w}</span>`).join("");
+
+/* countdown */
+const start=new Date(2027,1,4),end=new Date(2027,1,6,23,59,59);
+const cD=document.getElementById("cD"),cH=document.getElementById("cH"),cM=document.getElementById("cM"),cS=document.getElementById("cS"),cdl=document.getElementById("cdl"),cd=document.getElementById("cd");
+const tick=()=>{const now=new Date();let ms=start-now;
+  if(ms<=0){clearInterval(timer);cdl.textContent="Status";cd.outerHTML=`<span>${now<=end?"Conference in progress":"Conference concluded"}</span>`;return}
+  const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);const s=Math.floor((ms-m*6e4)/1e3);
+  cD.textContent=d;cH.textContent=String(h).padStart(2,"0");cM.textContent=String(m).padStart(2,"0");cS.textContent=String(s).padStart(2,"0")};
+const timer=setInterval(tick,1000);tick();
+
+/* network drawing */
+const fields=[["Healthcare","Health"],["Agriculture","Agri"],["Education","Education"],["Environment","Environment"],["Engineering","Engineering"],["Social sciences","Society"],["Management","Management"],["Digital twins","Twins"]];
+const s=document.getElementById("net");
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<520,cx=W/2,cy=H/2,R=narrow?40:56;
+  const rx=Math.max(R+40,W/2-(narrow?62:130)),ry=H/2-34;
+  const pts=fields.map((f,i)=>{const a=-Math.PI/2+i*2*Math.PI/fields.length+Math.PI/fields.length;return{x:cx+rx*Math.cos(a),y:cy+ry*Math.sin(a),c:Math.cos(a),sn:Math.sin(a),l:narrow?f[1]:f[0]}});
+  let g="";
+  pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];g+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="rgba(255,255,255,.16)" stroke-width="1"/>`});
+  pts.forEach(p=>{const d=Math.hypot(p.x-cx,p.y-cy),x1=cx+(p.x-cx)*R/d,y1=cy+(p.y-cy)*R/d;g+=`<line x1="${x1}" y1="${y1}" x2="${p.x}" y2="${p.y}" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/><line class="flow" x1="${x1}" y1="${y1}" x2="${p.x}" y2="${p.y}" stroke="#ff7aa8" stroke-width="2.5" stroke-linecap="round"/>`});
+  pts.forEach((p,i)=>{let a="middle",tx=p.x,ty=p.y+5;if(p.c>.3){a="start";tx=p.x+16}else if(p.c<-.3){a="end";tx=p.x-16}else{ty=p.sn<0?p.y-16:p.y+26}
+    g+=`<g class="node" style="animation-delay:${.6+i*.12}s"><circle class="halo" style="animation-delay:${i*.37}s" cx="${p.x}" cy="${p.y}" r="9" fill="#ff7aa8"/><circle cx="${p.x}" cy="${p.y}" r="9" fill="#0b1f4b" stroke="#fff" stroke-width="2"/><circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#ff7aa8"/></g><text x="${tx}" y="${ty}" text-anchor="${a}">${p.l}</text>`});
+  g+=`<circle class="halo" cx="${cx}" cy="${cy}" r="${R}" fill="#d10f58"/><circle cx="${cx}" cy="${cy}" r="${R+10}" fill="rgba(209,15,88,.18)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#d10f58"/>`;
+  g+=`<text x="${cx}" y="${cy-3}" text-anchor="middle" style="font:800 ${narrow?13:17}px 'Red Hat Display',sans-serif;stroke:#d10f58">AI &amp;</text><text x="${cx}" y="${cy+(narrow?13:17)}" text-anchor="middle" style="font:800 ${narrow?13:17}px 'Red Hat Display',sans-serif;stroke:#d10f58">Data Science</text>`;
+  s.innerHTML=g;
+};
+let lastW=0;
+const ro=new ResizeObserver(()=>{if(s.clientWidth!==lastW){lastW=s.clientWidth;draw()}});ro.observe(s);
+
+/* reveal on scroll, staggered */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rvs=[...document.querySelectorAll(".rv")];
+const countUp=el=>{const to=parseFloat(el.dataset.to),dp=+el.dataset.dp,t0=performance.now(),dur=1400;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dp);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const show=el=>{el.addEventListener("transitionend",()=>{el.style.transitionDelay="";el.classList.add("done")},{once:true});el.classList.add("in");if(!reduce)el.querySelectorAll("[data-to]").forEach(countUp)};
+if("IntersectionObserver" in window&&!reduce){
+  const groups=new Map();
+  rvs.forEach(el=>{const p=el.parentElement;const n=groups.get(p)||0;el.style.transitionDelay=(n*0.1)+"s";groups.set(p,n+1)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  rvs.forEach(el=>io.observe(el));
+  setTimeout(()=>rvs.forEach(el=>{if(!el.classList.contains("in"))show(el)}),6000);
+}else rvs.forEach(el=>el.classList.add("in"));
+
+/* nav: active section, shadow, progress, back-to-top */
+const nav=document.getElementById("nav"),prog=document.getElementById("prog"),topBtn=document.getElementById("topBtn");
+const navLinks=[...document.querySelectorAll("#links a")];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle("sh",y>10);prog.style.width=(h>0?y/h*100:0)+"%";topBtn.classList.toggle("show",y>600);
+  let cur=null;secs.forEach(sec=>{if(sec.getBoundingClientRect().top<120)cur=sec.id});
+  navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"}));
+}
+</script>
+</body>
+</html>
