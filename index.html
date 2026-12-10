@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RT-AIDSIA 2027 Conference</title>
-<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration, payment, brochure, publication, organising committee, venue and contact. Deep blue animated header with the university logo, a live countdown and a network drawing, a campus gate photo, white sections below. A one-page academic conference site.">
+<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration fees, payment details with UPI QR, brochure, publication, organising committee, venue and contact. Deep blue animated header with the university logo, a live countdown and a network drawing, a campus gate photo, white sections below. A one-page academic conference site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
@@ -61,7 +61,7 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
   <div class="wrap">
     <a class="brand" href="#home"><img src="img/logo.png" alt="">RT-AIDSIA 2027</a>
     <div class="links" id="links">
-      <a href="#about">About</a><a href="#objectives">Objectives</a><a href="#eligibility">Eligibility</a><a href="#dates">Dates</a><a href="#submission">Submission</a><a href="#committee">Committee</a><a href="#venue">Venue</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#objectives">Objectives</a><a href="#eligibility">Eligibility</a><a href="#dates">Dates</a><a href="#submission">Submission</a><a href="#fees">Fees</a><a href="#committee">Committee</a><a href="#venue">Venue</a><a href="#contact">Contact</a>
     </div>
   </div>
   <div class="prog" id="prog"></div>
@@ -153,7 +153,7 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
 .note b{color:var(--ink)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
 </style>
-<div class="band note"><div class="wrap"><p><span class="dot blink"></span><b>Notice:</b> the paper submission link and payment details will be published on this page soon.</p></div></div>
+<div class="band note"><div class="wrap"><p><span class="dot blink"></span><b>Notice:</b> registration opens 15 December 2026. Abstract submission deadline: 15 January 2027.</p></div></div>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:start}
@@ -265,7 +265,10 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
       <p>Please note the deadlines below and check this page for updates.</p>
     </div>
     <ul class="dates rv">
-      <li><span>Digest submission deadline</span><em>20 Jan 2027</em></li>
+      <li><span>Registration starts</span><em>15 Dec 2026</em></li>
+      <li><span>Abstract submission deadline</span><em>15 Jan 2027</em></li>
+      <li><span>Early Bird Registration</span><em>15 Jan 2027</em></li>
+      <li><span>Late Owl / Spot Registration</span><em>20 Jan 2027 onwards</em></li>
       <li><span>Registration deadline</span><em>01 Feb 2027</em></li>
       <li><span>National Conference</span><em>4 to 6 Feb 2027</em></li>
     </ul>
@@ -327,6 +330,68 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
 @media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr)}.lead2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.secs{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.fees{background:var(--panel);border-block:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.fee{width:100%;border-collapse:collapse;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fee th,.fee td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left}
+.fee thead th{background:var(--band);color:#fff;font:700 15px "Red Hat Display",sans-serif}
+.fee td+td,.fee th+th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fee tbody tr{transition:background .2s}
+.fee tbody tr:hover{background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.fee tbody tr:last-child td{border-bottom:0}
+.fee td b{font-weight:600}
+.feenote{font-size:15px;color:var(--soft);margin-top:14px}
+.bank{background:var(--bg)}
+.bankin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
+.blist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.blist li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:baseline}
+.blist b{color:var(--soft);font-weight:500;font-size:15px}
+.blist span{font-weight:600;overflow-wrap:anywhere}
+.copy{margin-left:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:2px 10px;font:500 13px "Red Hat Text",sans-serif;cursor:pointer;min-height:28px;vertical-align:middle}
+.copy:hover{border-color:var(--acc);color:var(--acc)}
+.pqr{width:150px;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff}
+.pqr small{display:block;text-align:center;color:#4a5470;font-size:13px;margin-top:4px}
+.upi{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:10px 18px;border-radius:999px;background:#d10f58;color:#fff;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.upi:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(209,15,88,.7)}
+@media(max-width:560px){.bankin{grid-template-columns:minmax(0,1fr)}.blist li{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<section class="band fees" id="fees">
+  <div class="wrap">
+    <h2 class="rv">Registration fees and payment</h2>
+    <div class="two">
+      <div class="rv">
+        <div class="scroll">
+        <table class="fee">
+          <thead><tr><th>Category</th><th>Early Bird</th><th>Late Owl</th></tr></thead>
+          <tbody>
+            <tr><td><b>Faculty / Scientist</b></td><td>₹ 2,000</td><td>₹ 2,500</td></tr>
+            <tr><td><b>Ph.D. Students</b></td><td>₹ 1,500</td><td>₹ 2,000</td></tr>
+            <tr><td><b>PG Students</b></td><td>₹ 1,000</td><td>₹ 1,500</td></tr>
+            <tr><td><b>Accompanying Person</b></td><td>₹ 1,500</td><td>₹ 2,000</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="feenote">Early Bird Registration: 15 January 2027. Late Owl / Spot Registration: 20 January 2027 onwards. Pay after submitting your paper, then complete your registration.</p>
+      </div>
+      <div class="card bank lift rv">
+        <h3>Payment details</h3>
+        <div class="bankin">
+          <ul class="blist">
+            <li><b>Mode</b><span>NEFT / RTGS / IMPS / UPI</span></li>
+            <li><b>Account no.</b><span>10049611158<button class="copy" type="button" data-copy="10049611158">Copy</button></span></li>
+            <li><b>Account name</b><span>Head Computer</span></li>
+            <li><b>Bank &amp; branch</b><span>Ravi Shankar University, Raipur</span></li>
+            <li><b>IFSC code</b><span>SBIN0003739<button class="copy" type="button" data-copy="SBIN0003739">Copy</button></span></li>
+          </ul>
+          <div class="pqr"><img src="img/payment-qr.png" alt="UPI QR code for payment to Head Computer, account 10049611158" width="452" height="452"><small>Scan to pay by UPI</small></div>
+        </div>
+        <a class="upi" href="upi://pay?pa=10049611158@SBIN0003739.ifsc.npci&amp;cu=INR&amp;pn=Head%20Computer">Pay with UPI app (on phone)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band committee" id="committee">
   <div class="wrap">
     <h2 class="rv">Organising committee</h2>
@@ -418,21 +483,21 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
 {
 /* ===== Add links here later. Leave url as "" until ready. qr = image file path, e.g. "img/submit-qr.png" ===== */
 const LINKS={
-  submit:  {url:"", qr:""},
-  payment: {url:"", qr:""},
+  submit:  {url:"https://easychair.org/conferences/?conf=rtaidsia2027", qr:"img/submit-qr.png"},
+  payment: {url:"#fees", qr:"img/payment-qr.png"},
   register:{url:"https://scan.page/30QvBE", qr:"img/register-qr.png"},
   brochure:{url:"RT-AIDSIA2027_Brochure.pdf"}
 };
 
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const btn=(l,label,cls)=>l.url?`<a class="btn ${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${label} →</a>`:`<span class="btn soon" aria-disabled="true">${label} <small>· coming soon</small></span>`;
+const btn=(l,label,cls)=>l.url?`<a class="btn ${cls}" href="${esc(l.url)}"${/^https?:/.test(l.url)?' target="_blank" rel="noopener"':""}>${label} →</a>`:`<span class="btn soon" aria-disabled="true">${label} <small>· coming soon</small></span>`;
 const qr=(l,what)=>`<div class="qrw">${l.qr?`<div class="qr"><img src="${esc(l.qr)}" alt="QR code for ${what}"></div>`:`<div class="qr">${what} QR code will be added here</div>`}</div>`;
 
 document.getElementById("cta").innerHTML=btn(LINKS.submit,"Submit paper","go")+btn(LINKS.register,"Register","out")+btn(LINKS.brochure,"Download brochure","out");
 
 const steps=[
   ["Paper submission","Submit your paper using the submission link or QR code.",btn(LINKS.submit,"Submit paper","go"),qr(LINKS.submit,"Submission")],
-  ["Payment","Pay the registration fee. Fee: <span class=\"tba\">to be announced</span>",btn(LINKS.payment,"Pay fee","go"),qr(LINKS.payment,"Payment")],
+  ["Payment","After submission, pay the registration fee by UPI QR or bank transfer (NEFT / RTGS / IMPS).",btn(LINKS.payment,"Fees and bank details","go"),qr(LINKS.payment,"Payment")],
   ["Registration","After payment, complete your registration using the registration link or QR code.",btn(LINKS.register,"Register","go"),qr(LINKS.register,"Registration")],
   ["Brochure","Download the conference brochure for full details.",btn(LINKS.brochure,"Download brochure","go"),""]
 ];
@@ -501,6 +566,9 @@ const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-inne
   let cur=null;secs.forEach(sec=>{if(sec.getBoundingClientRect().top<120)cur=sec.id});
   navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;
+  const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Copy"},1600)};
+  try{navigator.clipboard.writeText(b.dataset.copy).then(()=>done("Copied"),()=>done("Copy failed"))}catch(_){done("Copy failed")}});
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"}));
 }
 </script>
