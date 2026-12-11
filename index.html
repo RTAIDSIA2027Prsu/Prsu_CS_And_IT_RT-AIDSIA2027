@@ -73,8 +73,8 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
 @keyframes drift{to{transform:translate(-6%,4%) scale(1.08)}}
 .hero .wrap{position:relative}
 .uni{display:flex;align-items:center;gap:16px 20px;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid rgba(255,255,255,.18)}
-.uni .logo{width:76px;height:76px;flex:none;background:#fff;border-radius:50%;padding:4px;object-fit:contain}
-.uni .naac{width:86px;flex:none;margin-left:auto;background:#fff;border-radius:8px;padding:4px}
+.uni .logo{width:104px;height:104px;flex:none;background:#fff;border-radius:50%;padding:4px;object-fit:contain}
+.uni .naac{width:124px;flex:none;margin-left:auto;background:#fff;border-radius:8px;padding:4px}
 .uni b{display:block;font:800 clamp(17px,2vw,22px)/1.2 "Red Hat Display",sans-serif}
 .uni span{color:#c9d2ec;font-size:15px}
 .top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px;align-items:end}
@@ -88,7 +88,15 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
 .facts{margin:0;display:grid;gap:12px;border-left:2px solid rgba(255,255,255,.25);padding-left:20px}
 .facts dt{font-size:14px;color:#b9c4e4}
 .facts dd{margin:0 0 4px;font-weight:600}
-.facts .big{font:800 clamp(22px,2.4vw,28px) "Red Hat Display",sans-serif;white-space:nowrap}
+.dcard{display:flex;align-items:stretch;gap:8px;margin:2px 0 6px}
+.day{position:relative;flex:1 1 0;min-width:64px;max-width:92px;background:#fff;color:#0b1f4b;border-radius:10px;overflow:hidden;text-align:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.day:nth-child(2){animation-delay:.75s}.day:nth-child(3){animation-delay:.9s}.day:nth-child(1){animation-delay:.6s}
+.day i{display:block;font:700 12px/1 "Red Hat Text",sans-serif;font-style:normal;letter-spacing:.04em;background:#d10f58;color:#fff;padding:6px 0}
+.day b{display:block;font:800 34px/1 "Red Hat Display",sans-serif;padding:8px 0 2px}
+.day span{display:block;font:600 13px "Red Hat Text",sans-serif;color:#4a5470;padding-bottom:8px}
+.day:hover{transform:translateY(-3px);transition:transform .2s}
+.dsum{display:block;margin-top:8px;font:700 17px "Red Hat Display",sans-serif;color:#fff;white-space:nowrap}
+.dsum small{font:500 14px "Red Hat Text",sans-serif;color:#b9c4e4;margin-left:6px}
 .cd{display:flex;gap:8px}
 .cd div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 0;width:62px;text-align:center}
 .cd b{display:block;font:800 22px/1.1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
@@ -108,7 +116,7 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
 .blink{animation:blink 2.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 @media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.uni{flex-wrap:wrap}.uni .logo{width:60px;height:60px}.uni .naac{width:70px}.cd div{width:56px}}
+@media(max-width:520px){.uni{flex-wrap:wrap}.uni .logo{width:80px;height:80px}.uni .naac{width:96px}.cd div{width:56px}}
 </style>
 <style>
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font:600 15px "Red Hat Text",sans-serif;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
@@ -136,7 +144,7 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
       </div>
       <dl class="facts in1 d5">
         <dt>Dates</dt>
-        <dd class="big">4 to 6 February 2027</dd>
+        <dd><div class="dcard" aria-hidden="true"><div class="day"><i>Feb 2027</i><b>4</b><span>Thursday</span></div><div class="day"><i>Feb 2027</i><b>5</b><span>Friday</span></div><div class="day"><i>Feb 2027</i><b>6</b><span>Saturday</span></div></div><span class="dsum">4 to 6 February 2027<small>· Three days</small></span></dd>
         <dt>Venue</dt>
         <dd>Seminar Hall, School of Studies in Computer Science &amp; IT, PRSU, Raipur</dd>
         <dt id="cdl">Countdown</dt>
