@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RT-AIDSIA 2027 Conference</title>
-<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration fees, payment details, brochure, publication, organising committee, venue and contact. White animated header with a royal blue wave, with the university logo, a live countdown and a network drawing, a campus gate photo, white sections below. A one-page academic conference site.">
+<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration fees, payment details, brochure, publication, organising committee, venue and contact. White animated header with a royal blue wave and a light/dark mode switch, with the university logo, a live countdown and a network drawing, a campus gate photo, white sections below. A one-page academic conference site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
@@ -39,6 +39,7 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
 .lift.in:hover{transform:translateY(-4px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
+<script>try{var t=localStorage.getItem("rt-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
@@ -54,8 +55,16 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:#fff;transform:scaleX(0);transition:transform .3s}
 .links a:hover,.links a:focus-visible,.links a.on{opacity:1}
 .links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.tgl{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font:600 14px "Red Hat Text",sans-serif;cursor:pointer;transition:background .2s}
+.tgl:hover{background:rgba(255,255,255,.18)}
+.tgl:focus-visible{outline:3px solid #8fb6ff;outline-offset:2px}
+.tgl svg{width:18px;height:18px;transition:transform .5s}
+.tgl:hover svg{transform:rotate(30deg)}
+.tgl .sun{display:none}
+.dk .tgl .sun{display:block}.dk .tgl .moon{display:none}
+body{transition:background-color .3s,color .3s}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;background:#fff;width:0}
-@media(max-width:600px){.links{width:100%}}
+@media(max-width:600px){.links{width:100%;order:2}.tgl{order:1;min-height:34px;padding:4px 10px}}
 </style>
 <nav class="nav" id="nav" aria-label="Main">
   <div class="wrap">
@@ -63,6 +72,7 @@ section p,footer .foot p{text-align:justify;text-justify:inter-word}
     <div class="links" id="links">
       <a href="#about">About</a><a href="#objectives">Objectives</a><a href="#eligibility">Eligibility</a><a href="#dates">Dates</a><a href="#submission">Submission</a><a href="#fees">Fees</a><a href="#committee">Committee</a><a href="#venue">Venue</a><a href="#contact">Contact</a>
     </div>
+    <button class="tgl" id="tgl" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span id="tglt">Dark</span></button>
   </div>
   <div class="prog" id="prog"></div>
 </nav>
@@ -585,6 +595,12 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;
   const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Copy"},1600)};
   try{navigator.clipboard.writeText(b.dataset.copy).then(()=>done("Copied"),()=>done("Copy failed"))}catch(_){done("Copy failed")}});
+const root=document.documentElement,tgl=document.getElementById("tgl"),tglt=document.getElementById("tglt");
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const syncT=()=>{const d=isDark();root.classList.toggle("dk",d);tglt.textContent=d?"Light":"Dark";tgl.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode")};
+tgl.addEventListener("click",()=>{root.dataset.theme=isDark()?"light":"dark";try{localStorage.setItem("rt-theme",root.dataset.theme)}catch(e){}syncT()});
+new MutationObserver(syncT).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncT);syncT();
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"}));
 }
 </script>
