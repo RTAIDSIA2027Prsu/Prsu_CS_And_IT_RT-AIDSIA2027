@@ -108,11 +108,6 @@ body{transition:background-color .3s,color .3s}
 @keyframes shine{0%{left:-60%}35%,100%{left:130%}}
 .cta{position:relative;z-index:6;display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin-top:22px}
 .cfpg{position:relative}
-.subl{position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,-6px) scale(.92);white-space:nowrap;font-size:14px;font-weight:600;color:var(--acc);text-decoration:none;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,#1554c0 10%,transparent);border:1px solid color-mix(in srgb,#1554c0 30%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.3,1.4,.5,1);z-index:5}
-.subl::before{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:inherit;border-left:inherit;border-top:inherit}
-.subl::after{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
-.cfpg:hover .subl,.cfpg:focus-within .subl{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
-.subl:hover{background:color-mix(in srgb,#1554c0 18%,transparent)}
 .facts{margin:0;display:grid;gap:12px;border-left:2px solid var(--line);padding-left:20px}
 .ven{display:flex;gap:12px;align-items:flex-start;background:transparent;border:1px solid var(--line);border-left:4px solid #1554c0;border-radius:10px;padding:12px 16px;transition:transform .25s,box-shadow .25s}
 .ven:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(21,84,192,.55)}
@@ -543,7 +538,7 @@ const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 const btn=(l,label,cls)=>l.url?`<a class="btn ${cls}" href="${esc(l.url)}"${/^https?:/.test(l.url)?' target="_blank" rel="noopener"':""}>${label} →</a>`:`<span class="btn soon" aria-disabled="true">${label} <small>· coming soon</small></span>`;
 const qr=(l,what)=>`<div class="qrw">${l.qr?`<div class="qr"><img src="${esc(l.qr)}" alt="QR code for ${what}"></div>`:`<div class="qr">${what} QR code will be added here</div>`}</div>`;
 
-document.getElementById("cta").innerHTML=`<div class="cfpg"><a class="btn go" href="#submission">Call for papers →</a>${LINKS.submit.url?`<a class="subl" href="${esc(LINKS.submit.url)}" target="_blank" rel="noopener">Submit paper →</a>`:""}</div>`+btn(LINKS.register,"Register","out")+btn(LINKS.brochure,"Download brochure","out");
+document.getElementById("cta").innerHTML=`<div class="cfpg"><a class="btn go" href="#submission">Call for papers →</a></div>`+btn(LINKS.register,"Register","out")+btn(LINKS.brochure,"Download brochure","out");
 
 const steps=[
   ["Paper submission","Submit your paper using the submission link or QR code.",btn(LINKS.submit,"Submit paper","go"),qr(LINKS.submit,"Submission")],
