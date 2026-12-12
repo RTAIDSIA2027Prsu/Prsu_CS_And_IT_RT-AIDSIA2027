@@ -538,7 +538,7 @@ const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 const btn=(l,label,cls)=>l.url?`<a class="btn ${cls}" href="${esc(l.url)}"${/^https?:/.test(l.url)?' target="_blank" rel="noopener"':""}>${label} →</a>`:`<span class="btn soon" aria-disabled="true">${label} <small>· coming soon</small></span>`;
 const qr=(l,what)=>`<div class="qrw">${l.qr?`<div class="qr"><img src="${esc(l.qr)}" alt="QR code for ${what}"></div>`:`<div class="qr">${what} QR code will be added here</div>`}</div>`;
 
-document.getElementById("cta").innerHTML=`<div class="cfpg"><a class="btn go" href="#submission">Call for papers →</a></div>`+btn(LINKS.register,"Register","out")+btn(LINKS.brochure,"Download brochure","out");
+document.getElementById("cta").innerHTML=`<div class="cfpg"><a class="btn go" href="#submission">Call for Paper →</a></div>`+btn(LINKS.register,"Register","out")+btn(LINKS.brochure,"Download brochure","out");
 
 const steps=[
   ["Paper submission","Submit your paper using the submission link or QR code.",btn(LINKS.submit,"Submit paper","go"),qr(LINKS.submit,"Submission")],
