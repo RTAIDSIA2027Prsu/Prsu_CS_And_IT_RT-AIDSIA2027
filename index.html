@@ -5,7 +5,7 @@
 <link rel="icon" href="img/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RT-AIDSIA 2027 Conference</title>
-<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration fees, payment details, brochure, publication, organising committee, venue and contact. White animated header with a royal blue wave and a light/dark mode switch, with the university logo, a live countdown and a network drawing, a campus gate photo, white sections below. A one-page academic conference site.">
+<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration fees, payment details, brochure, publication, organising committee, venue and contact. White animated header with a royal blue wave and a light/dark mode switch, a sponsors section with ANRF and CCOST logos, with the university logo, a live countdown and a network drawing, a campus gate photo, white sections below. A one-page academic conference site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
@@ -91,7 +91,7 @@ body{transition:background-color .3s,color .3s}
 .uni .logo{width:104px;height:104px;flex:none;background:#fff;border-radius:50%;padding:4px;object-fit:contain}
 .uni .ccost{width:100px;height:100px;flex:none;background:#fff;border-radius:50%;padding:2px;object-fit:contain}
 .uni .naac{width:124px;flex:none;margin-left:auto;background:#fff;border-radius:8px;padding:4px}
-.uni b{display:block;font:800 clamp(20px,2.5vw,25px)/1.2 "Red Hat Display",sans-serif}
+.uni b{display:block;font:800 clamp(22px,2.8vw,29px)/1.2 "Red Hat Display",sans-serif}
 .uni span{color:var(--soft);font-size:15px}
 .top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px;align-items:end}
 .orgname{display:block;font:800 clamp(20px,2.2vw,26px)/1.2 "Red Hat Display",sans-serif;color:var(--acc);letter-spacing:-.01em;margin-bottom:4px}
@@ -149,7 +149,7 @@ body{transition:background-color .3s,color .3s}
 .blink{animation:blink 2.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 @media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.uni{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"logo . naac cc" "txt txt txt txt";gap:14px}.uni .logo{grid-area:logo;width:80px;height:80px}.uni .naac{grid-area:naac;width:90px;margin:0}.uni .ccost{grid-area:cc;width:72px;height:72px}.uni>div{grid-area:txt}.cd div{width:56px}}
+@media(max-width:520px){.uni{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo . naac" "txt txt txt";gap:14px}.uni .logo{grid-area:logo;width:80px;height:80px}.uni .naac{grid-area:naac;width:90px;margin:0}.uni .ccost{grid-area:cc;width:72px;height:72px}.uni>div{grid-area:txt}.cd div{width:56px}}
 </style>
 <style>
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font:600 15px "Red Hat Text",sans-serif;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
@@ -166,7 +166,7 @@ body{transition:background-color .3s,color .3s}
     <div class="uni in1">
       <img class="logo" src="img/logo.png" alt="Pt. Ravishankar Shukla University logo">
       <div><b>Pt. Ravishankar Shukla University, Raipur (C.G.)</b><span>A State Government University · Accredited ‘A+’ Grade by NAAC</span></div>
-      <img class="naac" src="img/naac.png" alt="NAAC accredited with grade A+"><img class="ccost" src="img/ccost.webp" alt="Chhattisgarh Council of Science and Technology logo">
+      <img class="naac" src="img/naac.png" alt="NAAC accredited with grade A+">
     </div>
     <div class="top">
       <div>
@@ -208,6 +208,15 @@ body{transition:background-color .3s,color .3s}
 .stats b{display:block;font:800 clamp(24px,2.6vw,32px) "Red Hat Display",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
 .stats span{font-size:14px;color:var(--soft)}
 .dept{margin-top:32px}
+.rcol{display:grid;gap:20px}
+.spons{background:transparent;text-align:center}
+.spons h3{font-size:22px;margin-bottom:16px}
+.spons h3::after{content:"";display:block;width:40px;height:3px;background:#1554c0;border-radius:2px;margin:10px auto 0}
+.slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .3s,box-shadow .3s}
+.sp:hover{transform:translateY(-4px);box-shadow:0 12px 26px -14px rgba(21,84,192,.5)}
+.sp img{height:96px;width:auto;object-fit:contain}
+.sp span{font-size:14px;font-weight:600;color:#1f2a44;line-height:1.35;text-align:center}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="about">
@@ -226,9 +235,18 @@ body{transition:background-color .3s,color .3s}
         <p style="margin:0">The Department currently runs the Master of Computer Applications (MCA) full-time programme, the Master of Science in Information Technology (M.Sc. IT) full-time programme, and Ph.D.</p>
       </div>
     </div>
+    <div class="rcol">
     <figure class="photo rv">
       <img src="img/gate.jpg" alt="Entrance gate of Pt. Ravishankar Shukla University, Raipur" width="1400" height="788">
     </figure>
+    <div class="spons card rv">
+      <h3>Our Sponsors</h3>
+      <div class="slist">
+        <div class="sp"><img src="img/anrf.webp" alt="ANRF logo" width="226" height="194"><span>Anusandhan National Research Foundation (ANRF)</span></div>
+        <div class="sp"><img src="img/ccost.webp" alt="CCOST logo" width="246" height="245"><span>Chhattisgarh Council of Science and Technology (CCOST)</span></div>
+      </div>
+    </div>
+    </div>
   </div>
 </section>
 
