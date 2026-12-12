@@ -7,7 +7,7 @@
 <title>RT-AIDSIA 2027 Conference</title>
 <meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration fees, payment details, brochure, publication, organising committee, venue and contact. White animated header with a royal blue wave and a light/dark mode switch, a sponsors section with ANRF and CCOST logos, with the university logo, a live countdown and a network drawing, a campus gate photo, white sections below. A one-page academic conference site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700;800&family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
 /* VOICE formal academic occasion, calm and clear
    IDEA a printed conference call-for-papers poster from a university department
@@ -88,12 +88,21 @@ body{transition:background-color .3s,color .3s}
 .hero .wrap{position:relative;z-index:1}
 .hero::after{content:"";position:absolute;right:-4%;top:250px;width:min(46vw,600px);aspect-ratio:692/755;background:url(img/conf-icon-t.webp) no-repeat center/contain;opacity:.09;pointer-events:none;z-index:0}
 .uni{display:flex;align-items:center;gap:16px 20px;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.uni{position:relative;isolation:isolate;padding-top:8px}
+.uni::before{content:"";position:absolute;z-index:-1;top:calc(-1*clamp(36px,5vw,72px));bottom:0;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));background:url(img/campus-bg.webp) center 38%/cover no-repeat;opacity:.22;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+:root.dk .uni::before{opacity:.16}
+@media(min-width:1500px){.uni::before{left:calc(-1*(100vw - 1240px)/2);right:calc(-1*(100vw - 1240px)/2)}}
 .uni .logo{width:104px;height:104px;flex:none;background:#fff;border-radius:50%;padding:4px;object-fit:contain}
 .uni .ccost{width:100px;height:100px;flex:none;background:#fff;border-radius:50%;padding:2px;object-fit:contain}
 .uni>div{flex:1;text-align:center}
 .uni .naac{width:124px;flex:none;margin-left:0;background:#fff;border-radius:8px;padding:4px}
 .uni b{display:block;font:800 clamp(24px,3.3vw,36px)/1.15 "Red Hat Display",sans-serif;margin-bottom:4px}
 .uni span{color:var(--soft);font-size:16px}
+.uni .acc{display:block;margin-top:8px;font-family:"Noto Serif",Georgia,"Times New Roman",serif;line-height:1.4}
+.uni .acc .k{font:800 20px/1.3 "Noto Serif",Georgia,"Times New Roman",serif;display:inline;margin:0;color:var(--ink);text-decoration:none}
+.uni .acc a.k:hover{text-decoration:underline}
+.uni .acc i{white-space:nowrap;font-style:normal;font-weight:700;font-size:16px;color:light-dark(#b3261e,#ff8a80)}
+.uni .acc i.g{font-size:20px;margin-right:8px}
 .top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px;align-items:end}
 .orgname{display:block;font:800 clamp(20px,2.2vw,26px)/1.2 "Red Hat Display",sans-serif;color:var(--acc);letter-spacing:-.01em;margin-bottom:4px}
 .kicker{font-weight:600;color:var(--acc);margin:0 0 14px;line-height:1.45}
@@ -166,7 +175,7 @@ body{transition:background-color .3s,color .3s}
   <div class="wrap">
     <div class="uni in1">
       <img class="logo" src="img/logo.png" alt="Pt. Ravishankar Shukla University logo">
-      <div><b>Pt. Ravishankar Shukla University, Raipur (C.G.)</b><span>A State Government University · Accredited ‘A+’ Grade by NAAC</span></div>
+      <div><b>Pt. Ravishankar Shukla University, Raipur (C.G.)</b><span>A State Government University · Accredited ‘A+’ Grade by NAAC</span><span class="acc"><b class="k">NAAC</b> <i class="g">Grade A+</i> <a class="k" href="https://www.nirfindia.org/" target="_blank" rel="noopener">NIRF Ranked</a> <i>DST-PURSE &amp; ANRF-PAIR Funded University</i></span></div>
       <img class="naac" src="img/naac.png" alt="NAAC accredited with grade A+">
     </div>
     <div class="top">
