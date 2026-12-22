@@ -358,6 +358,10 @@ body{transition:background-color .3s,color .3s}
 .qr{display:grid;place-items:center;width:132px;aspect-ratio:1;border:2px dashed rgba(255,255,255,.35);border-radius:10px;font-size:13px;color:#d6e2f7;text-align:center;padding:10px;background:rgba(255,255,255,.03)}
 .qr img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:6px}
 .qrw{width:132px;aspect-ratio:1}
+.acct{border:2px dashed rgba(255,255,255,.45);border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.06)}
+.acct small{display:block;font-size:13px;color:#d6e2f7;margin-bottom:4px}
+.acct b{font:800 22px/1.2 "Red Hat Display",sans-serif;color:#fff;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.acct .copy{margin-left:10px;background:#fff;color:#1554c0;border-color:#fff}
 .pub{margin-top:28px;padding:20px 24px;border:1px solid rgba(255,255,255,.18);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 .pub p{margin:0}
 @media(max-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -553,7 +557,7 @@ body{transition:background-color .3s,color .3s}
 const LINKS={
   submit:  {url:"https://easychair.org/conferences/?conf=rtaidsia2027", qr:"img/submit-qr.png"},
   payment: {url:"#fees", qr:"img/payment-qr.png"},
-  register:{url:"https://scan.page/30QvBE", qr:"img/register-qr.png"},
+  register:{url:"https://forms.gle/Y7J1QPm4GETuGoqN6", qr:"img/register-qr.png"},
   brochure:{url:"RT-AIDSIA2027_Brochure.pdf"}
 };
 
@@ -565,7 +569,7 @@ document.getElementById("cta").innerHTML=`<div class="cfpg"><a class="btn go" hr
 
 const steps=[
   ["Paper submission","Submit your paper using the submission link or QR code.",btn(LINKS.submit,"Submit paper","go"),qr(LINKS.submit,"Submission")],
-  ["Payment","After submission, pay the registration fee by UPI QR or bank transfer (NEFT / RTGS / IMPS).",btn(LINKS.payment,"Fees and bank details","go"),qr(LINKS.payment,"Payment")],
+  ["Payment","After submission, pay the registration fee to the PRSU General Fund Account.",btn(LINKS.payment,"Fees and bank details","go"),`<div class="acct"><small>PRSU General Fund Account No.</small><b>10049590033</b><button class="copy" type="button" data-copy="10049590033">Copy</button></div>`],
   ["Registration","After payment, complete your registration using the registration link or QR code.",btn(LINKS.register,"Register","go"),qr(LINKS.register,"Registration")],
   ["Brochure","Download the conference brochure for full details.",btn(LINKS.brochure,"Download brochure","go"),""]
 ];
