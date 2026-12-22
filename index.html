@@ -5,7 +5,7 @@
 <link rel="icon" href="img/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RT-AIDSIA 2027 Conference</title>
-<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration fees, payment details, brochure, publication, organising committee, venue and contact. White animated header with a royal blue wave and a light/dark mode switch, with the university logo, a live countdown and a network drawing, a campus gate photo, white sections below. A one-page academic conference site.">
+<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration fees, payment details, brochure, publication, organising committee, venue and contact, and can explore an interactive AI Across Disciplines diagram linking AI methods to applications through a rotating neural sphere. White header with a faded campus photo, university logo, live countdown and royal blue wave, with a light/dark mode switch. A one-page academic conference site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700;800&family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
@@ -196,7 +196,58 @@ body{transition:background-color .3s,color .3s}
         <dd><div class="cd" id="cd"><div><b id="cD">0</b><span>days</span></div><div><b id="cH">0</b><span>hours</span></div><div><b id="cM">0</b><span>min</span></div><div><b id="cS">0</b><span>sec</span></div></div></dd>
       </dl>
     </div>
-    <div class="hfig" aria-label="Diagram: artificial intelligence and data science at the centre, linked to application fields"><svg id="net" role="img"></svg></div>
+<!-- ===== AI Across Disciplines component (replaces the old network diagram) ===== -->
+<style>
+.aix{--aix-ink:#0d1530;--aix-soft:#4a5a80;--aix-btn:rgba(255,255,255,.82);--aix-btn-bd:#cbd9f2;--aix-wire:rgba(21,84,192,.25);--aix-hov:#ffffff;position:relative;margin-top:34px;padding:4px 0 clamp(18px,3vw,36px);color:var(--aix-ink)}
+:root.dk .aix{--aix-ink:#e6ecfa;--aix-soft:#9fb2d8;--aix-btn:rgba(22,42,92,.62);--aix-btn-bd:rgba(143,182,255,.3);--aix-wire:rgba(170,200,255,.26);--aix-hov:rgba(36,66,136,.85)}
+.aix *{box-sizing:border-box}
+.aix-head{text-align:center;margin-bottom:clamp(14px,2vw,22px)}
+.aix-title{margin:0;font:800 clamp(22px,2.8vw,32px)/1.15 "Red Hat Display",system-ui,sans-serif;letter-spacing:-.01em;background:linear-gradient(90deg,#0d1530,#1554c0 60%,#c98a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root.dk .aix-title{background-image:linear-gradient(90deg,#ffffff,#a9c6ff 55%,#ffd36b)}
+.aix-pz{position:absolute;top:4px;right:0;z-index:3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--aix-btn-bd);background:var(--aix-btn);color:var(--aix-soft);opacity:.6;cursor:pointer;transition:opacity .2s,background .2s}
+.aix-pz:hover,.aix-pz:focus-visible{opacity:1}
+.aix-pz svg{width:14px;height:14px}
+.aix-pz .aix-play{display:none}.aix-pz[aria-pressed=true] .aix-play{display:block}.aix-pz[aria-pressed=true] .aix-pause{display:none}
+.aix-pz:focus-visible,.aix-btn:focus-visible,.aix-core:focus-visible{outline:3px solid #8fb6ff;outline-offset:3px}
+.aix-labs,.aix-stage{display:grid;grid-template-columns:minmax(0,1fr) var(--aix-core) minmax(0,1fr);column-gap:clamp(10px,3vw,40px);--aix-core:clamp(104px,24vw,250px)}
+.aix-labs p{margin:0 0 12px;text-align:center;font:700 clamp(12px,1.3vw,14px) "Red Hat Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--aix-soft)}
+.aix-labs p:last-child{grid-column:3}
+.aix-stage{position:relative;align-items:center}
+.aix-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.aix-col{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(8px,1.4vw,16px)}
+.aix-btn{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:clamp(52px,7vw,86px);padding:10px clamp(8px,1.4vw,18px);border-radius:clamp(12px,1.6vw,18px);border:1px solid var(--aix-btn-bd);background:var(--aix-btn);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--aix-ink);box-shadow:0 6px 18px -12px rgba(21,84,192,.35),inset 0 1px 0 rgba(255,255,255,.08);font:700 clamp(13px,1.6vw,19px)/1.2 "Red Hat Display",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s,background-color .3s,border-color .3s,color .3s}
+.aix-btn:hover{transform:translateY(-3px);border-color:#4f86e6;background:var(--aix-hov);box-shadow:0 14px 28px -14px rgba(37,99,235,.7)}
+.aix-btn[aria-pressed=true]{background:linear-gradient(135deg,#2f6fe0,#1554c0 55%,#0f3f94);border-color:#6f9cf0;color:#fff;box-shadow:0 16px 34px -12px rgba(37,99,235,.9),0 0 0 4px rgba(79,134,230,.16),inset 0 1px 0 rgba(255,255,255,.25)}
+.aix-core{position:relative;z-index:1;width:var(--aix-core);aspect-ratio:1;justify-self:center;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.aix-core:hover{transform:scale(1.04)}
+.aix-core:active{transform:scale(.97)}
+.aix-core canvas{position:absolute;inset:-18%;width:136%;height:136%}
+.aix-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:600px){.aix-btn{font-size:12.5px;padding:8px 6px}.aix-pz{top:2px;right:0;width:30px;height:30px}}
+</style>
+<div class="aix" id="aix">
+  <button type="button" class="aix-pz" id="aixPause" aria-pressed="false" aria-label="Pause automatic changes" title="Pause"><svg class="aix-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="aix-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+  <div class="aix-head"><p class="aix-title" role="heading" aria-level="2">AI Across Disciplines</p></div>
+  <div class="aix-labs" aria-hidden="true"><p>AI method</p><p>Application</p></div>
+  <div class="aix-stage" id="aixStage">
+    <svg class="aix-wires" id="aixWires" aria-hidden="true"></svg>
+    <div class="aix-col" id="aixM" role="group" aria-label="AI method">
+      <button type="button" class="aix-btn" aria-pressed="false">Federated Learning</button>
+      <button type="button" class="aix-btn" aria-pressed="false">Edge AI</button>
+      <button type="button" class="aix-btn" aria-pressed="false">Multimodal AI</button>
+      <button type="button" class="aix-btn" aria-pressed="false">Explainable AI</button>
+    </div>
+    <button type="button" class="aix-core" id="aixCore" aria-label="Shuffle: pick a different AI method and application" title="Tap to shuffle"><canvas id="aixCanvas" aria-hidden="true"></canvas></button>
+    <div class="aix-col" id="aixA" role="group" aria-label="Application">
+      <button type="button" class="aix-btn" aria-pressed="false">Healthcare</button>
+      <button type="button" class="aix-btn" aria-pressed="false">Education</button>
+      <button type="button" class="aix-btn" aria-pressed="false">Agriculture</button>
+      <button type="button" class="aix-btn" aria-pressed="false">Engineering</button>
+    </div>
+  </div>
+  <p class="aix-sr" id="aixLive" aria-live="polite"></p>
+</div>
+<!-- ===== end AI Across Disciplines markup ===== -->
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 58 C 240 18, 480 98, 720 56 S 1200 14, 1440 52 V120 H0Z"/><path class="w2" d="M0 86 C 260 50, 500 120, 760 82 S 1220 52, 1440 78 V120 H0Z"/></svg>
 </header>
@@ -601,26 +652,6 @@ const tick=()=>{const now=new Date();let ms=start-now;
   cD.textContent=d;cH.textContent=String(h).padStart(2,"0");cM.textContent=String(m).padStart(2,"0");cS.textContent=String(s).padStart(2,"0")};
 const timer=setInterval(tick,1000);tick();
 
-/* network drawing */
-const fields=[["Healthcare","Health"],["Agriculture","Agri"],["Education","Education"],["Environment","Environment"],["Engineering","Engineering"],["Social sciences","Society"],["Management","Management"],["Digital twins","Twins"]];
-const s=document.getElementById("net");
-const draw=()=>{
-  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const narrow=W<520,cx=W/2,cy=H/2,R=narrow?40:56;
-  const rx=Math.max(R+40,W/2-(narrow?62:130)),ry=H/2-34;
-  const pts=fields.map((f,i)=>{const a=-Math.PI/2+i*2*Math.PI/fields.length+Math.PI/fields.length;return{x:cx+rx*Math.cos(a),y:cy+ry*Math.sin(a),c:Math.cos(a),sn:Math.sin(a),l:narrow?f[1]:f[0]}});
-  let g="";
-  pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];g+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="rgba(21,84,192,.18)" stroke-width="1"/>`});
-  pts.forEach(p=>{const d=Math.hypot(p.x-cx,p.y-cy),x1=cx+(p.x-cx)*R/d,y1=cy+(p.y-cy)*R/d;g+=`<line x1="${x1}" y1="${y1}" x2="${p.x}" y2="${p.y}" stroke="rgba(21,84,192,.32)" stroke-width="1.5"/><line class="flow" x1="${x1}" y1="${y1}" x2="${p.x}" y2="${p.y}" stroke="#4f86e6" stroke-width="2.5" stroke-linecap="round"/>`});
-  pts.forEach((p,i)=>{let a="middle",tx=p.x,ty=p.y+5;if(p.c>.3){a="start";tx=p.x+16}else if(p.c<-.3){a="end";tx=p.x-16}else{ty=p.sn<0?p.y-16:p.y+26}
-    g+=`<g class="node" style="animation-delay:${.6+i*.12}s"><circle class="halo" style="animation-delay:${i*.37}s" cx="${p.x}" cy="${p.y}" r="9" fill="#4f86e6"/><circle cx="${p.x}" cy="${p.y}" r="9" fill="#fff" stroke="#1554c0" stroke-width="2"/><circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#4f86e6"/></g><text x="${tx}" y="${ty}" text-anchor="${a}">${p.l}</text>`});
-  g+=`<circle class="halo" cx="${cx}" cy="${cy}" r="${R}" fill="#1554c0"/><circle cx="${cx}" cy="${cy}" r="${R+10}" fill="rgba(21,84,192,.18)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#1554c0"/>`;
-  g+=`<text x="${cx}" y="${cy-3}" text-anchor="middle" style="font:800 ${narrow?13:17}px 'Red Hat Display',sans-serif;fill:#fff;stroke:#1554c0">AI &amp;</text><text x="${cx}" y="${cy+(narrow?13:17)}" text-anchor="middle" style="font:800 ${narrow?13:17}px 'Red Hat Display',sans-serif;fill:#fff;stroke:#1554c0">Data Science</text>`;
-  s.innerHTML=g;
-};
-let lastW=0;
-const ro=new ResizeObserver(()=>{if(s.clientWidth!==lastW){lastW=s.clientWidth;draw()}});ro.observe(s);
-
 /* reveal on scroll, staggered */
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rvs=[...document.querySelectorAll(".rv")];
@@ -660,5 +691,160 @@ lk.addEventListener("mouseleave",()=>moveHl(null));
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"}));
 }
 </script>
+<script>
+/* ===== AI Across Disciplines component script (self-contained) ===== */
+(function(){
+const root=document.getElementById("aix");if(!root)return;
+const stage=document.getElementById("aixStage"),wires=document.getElementById("aixWires"),core=document.getElementById("aixCore"),cv=document.getElementById("aixCanvas"),ctx=cv.getContext("2d");
+const mBtns=[...document.querySelectorAll("#aixM .aix-btn")],aBtns=[...document.querySelectorAll("#aixA .aix-btn")];
+const pauseBtn=document.getElementById("aixPause"),live=document.getElementById("aixLive");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NS="http://www.w3.org/2000/svg";
+let selM=2,selA=3,manualPause=reduce,hover=false,lastUser=0,lastSwitch=performance.now(),visible=true;
+let paths=[],R=60,pulse=-1e9,particles=[];
+
+/* ---- wires (SVG curves from each button to the sphere) ---- */
+function layout(){
+  const s=stage.getBoundingClientRect(),c=core.getBoundingClientRect();
+  const cx=c.left-s.left+c.width/2,cy=c.top-s.top+c.height/2;R=c.width*0.40;
+  wires.setAttribute("viewBox",`0 0 ${s.width} ${s.height}`);
+  wires.textContent="";paths=[];
+  const add=(b,side,i)=>{
+    const r=b.getBoundingClientRect();
+    const x1=side<0?r.right-s.left:r.left-s.left,y1=r.top-s.top+r.height/2;
+    const ang=Math.atan2(y1-cy,x1-cx),ex=cx+Math.cos(ang)*R*0.98,ey=cy+Math.sin(ang)*R*0.98;
+    const dx=(ex-x1);
+    const d=`M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1+dx*0.55).toFixed(1)} ${y1.toFixed(1)} ${(ex-dx*0.25).toFixed(1)} ${(ey+(y1-ey)*0.15).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+    const glow=document.createElementNS(NS,"path");glow.setAttribute("d",d);glow.setAttribute("fill","none");glow.setAttribute("stroke","#4f86e6");glow.setAttribute("stroke-width","9");glow.setAttribute("stroke-linecap","round");glow.style.opacity=0;glow.style.transition="opacity .45s";
+    const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke-linecap","round");p.style.transition="stroke .45s,stroke-width .45s,opacity .45s";
+    const dot=document.createElementNS(NS,"circle");dot.setAttribute("cx",x1);dot.setAttribute("cy",y1);dot.setAttribute("r","3.5");
+    wires.append(glow,p,dot);
+    paths.push({side,i,glow,p,dot,len:0});
+  };
+  mBtns.forEach((b,i)=>add(b,-1,i));aBtns.forEach((b,i)=>add(b,1,i));
+  paths.forEach(o=>o.len=o.p.getTotalLength());
+  const pg=document.createElementNS(NS,"g");pg.id="aixParts";wires.append(pg);
+  particles=[];
+  styleWires();
+}
+function styleWires(){
+  const wireCol=getComputedStyle(root).getPropertyValue("--aix-wire").trim()||"rgba(21,84,192,.22)";
+  paths.forEach(o=>{
+    const on=(o.side<0&&o.i===selM)||(o.side>0&&o.i===selA);
+    o.on=on;
+    o.p.setAttribute("stroke",on?"#4f86e6":wireCol);
+    o.p.setAttribute("stroke-width",on?"3":"1.6");
+    o.glow.style.opacity=on?.22:0;
+    o.dot.setAttribute("fill",on?"#f5b800":wireCol);
+  });
+  buildParticles();
+}
+function buildParticles(){
+  const g=document.getElementById("aixParts");if(!g)return;g.textContent="";particles=[];
+  paths.filter(o=>o.on).forEach((o,pi)=>{
+    for(let k=0;k<3;k++){
+      const halo=document.createElementNS(NS,"circle");halo.setAttribute("r","7");halo.setAttribute("fill","#f5b800");halo.setAttribute("opacity",".25");
+      const c=document.createElementNS(NS,"circle");c.setAttribute("r","3.6");c.setAttribute("fill","#ffcf40");
+      g.append(halo,c);particles.push({o,k,c,halo,last:0});
+    }
+  });
+  placeParticles(performance.now());
+}
+function placeParticles(now){
+  particles.forEach(pt=>{
+    let t=reduce?0.62:((now/1700)+pt.k/3)%1;
+    if(!reduce&&t<pt.last)pulse=now;
+    pt.last=t;
+    const e=t<.5?2*t*t:1-((-2*t+2)**2)/2;
+    const q=pt.o.p.getPointAtLength(e*pt.o.len);
+    pt.c.setAttribute("cx",q.x);pt.c.setAttribute("cy",q.y);pt.halo.setAttribute("cx",q.x);pt.halo.setAttribute("cy",q.y);
+    const fade=Math.min(1,t*6,(1-t)*8);pt.c.setAttribute("opacity",fade);pt.halo.setAttribute("opacity",(fade*.28).toFixed(2));
+  });
+}
+
+/* ---- 3D neural sphere (canvas) ---- */
+let pts=[],edges=[];
+function buildSphere(n){
+  pts=[];const g=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<n;i++){const y=1-(i/(n-1))*2,r=Math.sqrt(1-y*y),a=g*i;pts.push([Math.cos(a)*r,y,Math.sin(a)*r,i%9===4])}
+  edges=[];const seen=new Set();
+  pts.forEach((p,i)=>{
+    const d=pts.map((q,j)=>[j,(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2]).filter(x=>x[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,3);
+    d.forEach(([j])=>{const k=i<j?i+"-"+j:j+"-"+i;if(!seen.has(k)){seen.add(k);edges.push([i,j])}});
+  });
+}
+let rot=0,W=0,H=0,dpr=1;
+function sizeCanvas(){
+  const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  buildSphere(W<200?46:72);
+}
+function drawSphere(now){
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2,Rs=W/1.36*0.40;
+  const pk=Math.max(0,1-(now-pulse)/700);
+  const halo=ctx.createRadialGradient(cx,cy,Rs*0.6,cx,cy,Rs*1.55);
+  halo.addColorStop(0,`rgba(79,134,230,${0.35+0.35*pk})`);halo.addColorStop(1,"rgba(79,134,230,0)");
+  ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,Rs*1.55,0,7);ctx.fill();
+  const body=ctx.createRadialGradient(cx-Rs*.35,cy-Rs*.4,Rs*.1,cx,cy,Rs);
+  body.addColorStop(0,"#4f8cf5");body.addColorStop(.6,"#1d5fd4");body.addColorStop(1,"#0d3a8f");
+  ctx.fillStyle=body;ctx.beginPath();ctx.arc(cx,cy,Rs,0,7);ctx.fill();
+  ctx.strokeStyle=`rgba(143,182,255,${0.35+0.4*pk})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,Rs*1.1,0,7);ctx.stroke();
+  if(pk>0){ctx.strokeStyle=`rgba(255,207,64,${0.6*pk})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,Rs*(1.1+0.35*(1-pk)),0,7);ctx.stroke()}
+  const ca=Math.cos(rot),sa=Math.sin(rot),tl=0.38,ct=Math.cos(tl),st=Math.sin(tl);
+  const P=pts.map(p=>{const x=p[0]*ca+p[2]*sa,z0=-p[0]*sa+p[2]*ca,y=p[1]*ct-z0*st,z=p[1]*st+z0*ct;const f=1/(1-z*0.18);return[cx+x*Rs*0.96*f,cy+y*Rs*0.96*f,(z+1)/2,p[3]]});
+  ctx.lineWidth=1;
+  edges.forEach(([a,b])=>{const A=P[a],B=P[b],d=(A[2]+B[2])/2;ctx.strokeStyle=`rgba(225,236,255,${(0.08+0.62*d*d).toFixed(3)})`;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()});
+  P.forEach(p=>{const d=p[2];ctx.fillStyle=p[3]?`rgba(255,207,64,${0.35+0.65*d})`:`rgba(255,255,255,${0.25+0.75*d})`;ctx.beginPath();ctx.arc(p[0],p[1],(p[3]?1.8:1.3)+2.2*d*(W<200?0.7:1),0,7);ctx.fill()});
+}
+
+/* ---- selection, shuffle, auto-cycle ---- */
+function select(m,a,fromUser){
+  selM=m;selA=a;
+  mBtns.forEach((b,i)=>b.setAttribute("aria-pressed",i===m));aBtns.forEach((b,i)=>b.setAttribute("aria-pressed",i===a));
+  styleWires();lastSwitch=performance.now();
+  if(fromUser)lastUser=performance.now();
+  live.textContent=`Selected: ${mBtns[m].textContent} and ${aBtns[a].textContent}`;
+  if(reduce)drawSphere(performance.now());
+}
+function shuffle(fromUser){
+  let m,a;do{m=Math.floor(Math.random()*4)}while(m===selM);do{a=Math.floor(Math.random()*4)}while(a===selA);
+  select(m,a,fromUser);
+}
+function setPause(p){manualPause=p;pauseBtn.setAttribute("aria-pressed",p);pauseBtn.title=p?"Play":"Pause";pauseBtn.setAttribute("aria-label",p?"Resume automatic changes":"Pause automatic changes")}
+mBtns.forEach((b,i)=>b.addEventListener("click",()=>select(i,selA,true)));
+aBtns.forEach((b,i)=>b.addEventListener("click",()=>select(selM,i,true)));
+core.addEventListener("click",()=>{pulse=performance.now();shuffle(true)});
+pauseBtn.addEventListener("click",()=>setPause(!manualPause));
+[["aixM",mBtns],["aixA",aBtns]].forEach(([id,list])=>document.getElementById(id).addEventListener("keydown",e=>{
+  const i=list.indexOf(document.activeElement);if(i<0)return;
+  let j=null;if(e.key==="ArrowDown"||e.key==="ArrowRight")j=(i+1)%4;else if(e.key==="ArrowUp"||e.key==="ArrowLeft")j=(i+3)%4;
+  if(j!==null){e.preventDefault();list[j].focus();list[j].click()}
+}));
+root.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true});
+root.addEventListener("pointerleave",()=>{hover=false});
+root.addEventListener("focusin",()=>{hover=true});
+root.addEventListener("focusout",e=>{if(!root.contains(e.relatedTarget))hover=false});
+setPause(manualPause);
+
+/* ---- main loop ---- */
+let prev=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-prev)/1000);prev=now;
+  if(visible&&!document.hidden){
+    rot+=dt*0.45;
+    placeParticles(now);drawSphere(now);
+    if(!manualPause&&!hover&&now-lastUser>12000&&now-lastSwitch>5000)shuffle(false);
+  }
+  requestAnimationFrame(frame);
+}
+const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:0});io.observe(root);
+let rw=0;
+const aixRO=new ResizeObserver(()=>{const w=stage.clientWidth;if(w!==rw){rw=w;sizeCanvas();layout();if(reduce)drawSphere(performance.now())}});aixRO.observe(stage);
+sizeCanvas();layout();select(2,3,false);drawSphere(performance.now());
+if(!reduce)requestAnimationFrame(frame);
+})();
+</script>
+<!-- ===== end AI Across Disciplines script ===== -->
 </body>
 </html>
