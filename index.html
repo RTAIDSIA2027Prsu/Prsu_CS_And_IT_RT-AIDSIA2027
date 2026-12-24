@@ -600,10 +600,6 @@ body{transition:background-color .3s,color .3s}
         </ul>
       </div>
     </div>
-    <div class="ack" id="acknowledgment">
-      <h3>Acknowledgment</h3>
-      <p>The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.</p>
-    </div>
     <div class="foot"><img src="img/logo.png" alt=""><p>RT-AIDSIA 2027: National Conference on Recent Trends in Artificial Intelligence and Data Science with Interdisciplinary Applications, 4 to 6 February 2027. School of Studies in Computer Science &amp; IT, Pt. Ravishankar Shukla University, Raipur (C.G.).</p></div>
   </div>
 </footer>
@@ -613,7 +609,7 @@ body{transition:background-color .3s,color .3s}
 {
 /* ===== Add links here later. Leave url as "" until ready. qr = image file path, e.g. "img/submit-qr.png" ===== */
 const LINKS={
-  submit:  {url:"https://easychair.org/conferences/?conf=rtaidsia2027", qr:"img/submit-qr.png"},
+  submit:  {url:"https://forms.gle/cXtsj8YNahcYzbjs9", qr:"img/submit-qr.png"},
   payment: {url:"#fees", qr:"img/payment-qr.png"},
   register:{url:"https://forms.gle/Y7J1QPm4GETuGoqN6", qr:"img/register-qr.png"},
   brochure:{url:"RT-AIDSIA2027_Brochure.pdf"}
@@ -626,7 +622,7 @@ const qr=(l,what)=>`<div class="qrw">${l.qr?`<div class="qr"><img src="${esc(l.q
 document.getElementById("cta").innerHTML=`<div class="cfpg"><a class="btn go" href="#submission">Call for Paper →</a></div>`+btn(LINKS.register,"Register","out")+btn(LINKS.brochure,"Download brochure","out");
 
 const steps=[
-  ["Paper submission","Papers will be submitted through Microsoft CMT.","",`<div class="acct soonbox"><b>CMT submission link coming soon</b></div>`],
+  ["Paper submission","Submit your paper using the submission link or QR code.",btn(LINKS.submit,"Submit paper","go"),qr(LINKS.submit,"Submission")],
   ["Payment","After submission, pay the registration fee to the RSU General Fund account.",btn(LINKS.payment,"Fees and bank details","go"),`<div class="acct"><small>RSU General Fund Account No.</small><b>10049590033</b><button class="copy" type="button" data-copy="10049590033">Copy</button></div>`],
   ["Registration","After payment, complete your registration using the registration link or QR code.",btn(LINKS.register,"Register","go"),qr(LINKS.register,"Registration")],
   ["Brochure","Download the conference brochure for full details.",btn(LINKS.brochure,"Download brochure","go"),""]
