@@ -543,6 +543,28 @@ body{transition:background-color .3s,color .3s}
 .vlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .vlist li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px}
 .vlist b{color:var(--soft);font-weight:500}
+.vbox{display:flex;gap:16px;align-items:flex-start;margin-top:6px;padding:22px 24px;border-radius:16px;background:transparent;border:1.5px solid color-mix(in srgb,#1554c0 35%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,#1554c0 6%,transparent),0 18px 40px -28px rgba(21,84,192,.6);transition:transform .3s,box-shadow .3s}
+.vbox:hover{transform:translateY(-3px);box-shadow:0 0 0 6px color-mix(in srgb,#1554c0 10%,transparent),0 22px 44px -26px rgba(21,84,192,.7)}
+.vpin{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,#1554c0 12%,transparent);color:#1554c0}
+:root.dk .vpin{color:#8fb6ff}
+.vpin svg{width:26px;height:26px;animation:bob 1.8s ease-in-out infinite}
+.vname{margin:0 0 6px;font:800 22px/1.2 "Red Hat Display",sans-serif;color:var(--acc)}
+#venue .vaddr{margin:0 0 12px;text-align:left;line-height:1.6}
+.vweb{font-weight:600;color:var(--acc);text-decoration:none;border-bottom:1.5px solid currentColor}
+.vweb:hover{opacity:.75}
+.reach h3{margin-bottom:16px}
+.trav{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.trav li{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.trav li:hover{transform:translateX(4px);border-color:color-mix(in srgb,#1554c0 45%,var(--line))}
+.ti{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#1554c0;color:#fff}
+.ti svg{width:22px;height:22px}
+.trav small{display:block;font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.trav b{font-weight:700;color:var(--ink)}
+.help{display:flex;gap:14px;align-items:center;margin-top:22px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+.hic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#1554c0}
+.hic svg{width:20px;height:20px}
+.help small{display:block;font-size:13px;font-weight:600;color:#cfdcf7;text-transform:uppercase;letter-spacing:.06em}
+.help a{font-weight:700;font-size:17px;overflow-wrap:anywhere}
 .mapbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;padding:10px 18px;border-radius:999px;background:#1554c0;color:#fff;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .mapbtn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(21,84,192,.7)}
 .mapbtn:focus-visible{outline:3px solid #8fb6ff;outline-offset:2px}
@@ -554,14 +576,20 @@ body{transition:background-color .3s,color .3s}
   <div class="wrap two">
     <div class="rv">
       <h2>Venue</h2>
-      <p><b>Seminar Hall</b><br>School of Studies in Computer Science &amp; IT<br>Pt. Ravishankar Shukla University<br>Great Eastern Road, Amanaka<br>Raipur, Chhattisgarh 492010, India</p>
-      <p><a href="https://www.prsu.ac.in/" rel="noopener">www.prsu.ac.in</a></p>
+      <div class="vbox">
+        <span class="vpin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+        <div>
+          <p class="vname">Seminar Hall</p>
+          <p class="vaddr">School of Studies in Computer Science &amp; IT<br>Pt. Ravishankar Shukla University<br>Great Eastern Road, Amanaka<br>Raipur, Chhattisgarh 492010, India</p>
+          <a class="vweb" href="https://www.prsu.ac.in/" rel="noopener">www.prsu.ac.in ↗</a>
+        </div>
+      </div>
     </div>
-    <div class="card lift rv">
+    <div class="card lift rv reach">
       <h3>Reaching Raipur</h3>
-      <ul class="vlist">
-        <li><b>By air</b><span>Swami Vivekananda Airport, Raipur</span></li>
-        <li><b>By rail</b><span>Raipur Junction railway station</span></li>
+      <ul class="trav">
+        <li><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><div><small>By air</small><b>Swami Vivekananda Airport, Raipur</b></div></li>
+        <li><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h12v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM11 10H6V6h5zm2 0V6h5v4zm3.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span><div><small>By rail</small><b>Raipur Junction railway station</b></div></li>
       </ul>
       <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=School+of+Studies+in+Computer+Science+and+IT%2C+Pt.+Ravishankar+Shukla+University%2C+Great+Eastern+Road%2C+Amanaka%2C+Raipur%2C+Chhattisgarh+492010" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>View on Google Maps</a>
     </div>
@@ -598,6 +626,7 @@ body{transition:background-color .3s,color .3s}
           <li><b>Mobile</b><span><a href="tel:+919993908607">+91 99939 08607</a></span></li>
           <li><b>Email</b><span><a href="mailto:patlevinod@gmail.com">patlevinod@gmail.com</a></span></li>
         </ul>
+        <div class="help"><span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><div><small>Conference Helpdesk</small><a href="mailto:rtaidsia2027@gmail.com">rtaidsia2027@gmail.com</a></div></div>
       </div>
     </div>
     <div class="foot"><img src="img/logo.png" alt=""><p>RT-AIDSIA 2027: National Conference on Recent Trends in Artificial Intelligence and Data Science with Interdisciplinary Applications, 4 to 6 February 2027. School of Studies in Computer Science &amp; IT, Pt. Ravishankar Shukla University, Raipur (C.G.).</p></div>
