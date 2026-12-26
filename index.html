@@ -5,7 +5,7 @@
 <link rel="icon" href="img/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RT-AIDSIA 2027 Conference</title>
-<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, eligibility, important dates, paper submission, registration fees, payment details, brochure, publication, organising committee, venue and contact, and can explore an interactive AI Across Disciplines diagram linking AI methods to applications through a rotating neural sphere. White header with a faded campus photo, university logo, live countdown and royal blue wave, with a light/dark mode switch. A one-page academic conference site.">
+<meta name="claude:search" content="Website for a three-day national conference on recent trends in artificial intelligence and data science with interdisciplinary applications, 4 to 6 February 2027. Visitors read about the university, department, objectives, conference themes, eligibility, important dates, paper submission, registration fees, payment details, brochure, publication, organising committee, venue and contact, and can explore an interactive AI Across Disciplines diagram linking AI methods to applications through a rotating neural sphere. White header with a faded campus photo, university logo, live countdown and royal blue wave, with a light/dark mode switch. A one-page academic conference site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700;800&family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
@@ -341,6 +341,45 @@ body{transition:background-color .3s,color .3s}
   <div class="wrap">
     <h2 class="rv">Objectives of the conference</h2>
     <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
+<style>
+.themes{position:relative;background:transparent}
+.themes::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 55% at 15% 20%,color-mix(in srgb,#1554c0 9%,transparent),transparent 70%),radial-gradient(40% 50% at 90% 85%,color-mix(in srgb,#f5b800 8%,transparent),transparent 70%);pointer-events:none;z-index:-1}
+.thgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.thm{position:relative;overflow:hidden;padding:24px 22px 22px;border-radius:18px;background:transparent;border:1.5px solid color-mix(in srgb,#1554c0 28%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .35s cubic-bezier(.3,1.3,.5,1),box-shadow .35s,border-color .35s}
+.thm::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,color-mix(in srgb,#1554c0 10%,transparent),transparent 55%);opacity:0;transition:opacity .35s;pointer-events:none}
+.thm:hover{transform:translateY(-6px);border-color:color-mix(in srgb,#1554c0 65%,transparent);box-shadow:0 22px 40px -24px rgba(21,84,192,.6),0 0 0 4px color-mix(in srgb,#1554c0 8%,transparent)}
+.thm:hover::before{opacity:1}
+.thno{position:absolute;top:8px;right:14px;font:800 54px/1 "Red Hat Display",sans-serif;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,#1554c0 30%,transparent);transition:-webkit-text-stroke-color .35s}
+.thm:hover .thno{-webkit-text-stroke-color:color-mix(in srgb,#1554c0 60%,transparent)}
+.thi{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#2f6fe0,#1554c0 60%,#0f3f94);color:#fff;box-shadow:0 10px 22px -10px rgba(21,84,192,.85);margin-bottom:16px;transition:transform .4s}
+.thm:hover .thi{transform:rotate(-8deg) scale(1.08)}
+.thi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.thm h3{position:relative;font-size:18px;line-height:1.25;margin:0 0 12px}
+.tags{position:relative;display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;color:var(--acc);background:color-mix(in srgb,#1554c0 8%,transparent);border:1px solid color-mix(in srgb,#1554c0 20%,transparent);white-space:nowrap}
+:root.dk .thm{border-color:rgba(143,182,255,.25)}
+:root.dk .thm:hover{border-color:rgba(143,182,255,.6)}
+:root.dk .thno{-webkit-text-stroke-color:rgba(143,182,255,.25)}
+:root.dk .tags span{background:rgba(143,182,255,.1);border-color:rgba(143,182,255,.25)}
+@media(max-width:1100px){.thgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.thgrid{grid-template-columns:minmax(0,1fr)}.thno{font-size:44px}}
+</style>
+<section class="band themes" id="themes">
+  <div class="wrap">
+    <h2 class="rv">Conference Themes</h2>
+    <div class="thgrid">
+      <div class="thm rv"><span class="thno" aria-hidden="true">01</span><span class="thi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/><path d="M10 12h4M12 10v4"/></svg></span><h3>Artificial Intelligence and Machine Learning</h3><div class="tags"><span>Deep learning</span><span>Computer vision</span><span>NLP</span><span>Generative AI</span></div></div>
+      <div class="thm rv"><span class="thno" aria-hidden="true">02</span><span class="thi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M11 11v7M15 7v11M19 4v14"/></svg></span><h3>Data Science</h3><div class="tags"><span>Big data analytics</span><span>Predictive analytics</span><span>Statistical modelling</span><span>Data mining</span></div></div>
+      <div class="thm rv"><span class="thno" aria-hidden="true">03</span><span class="thi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.6-1.5A4 4 0 0 1 18 15.5"/><path d="M12 12l4 1.5V16c0 2.2-1.7 3.8-4 4.5-2.3-.7-4-2.3-4-4.5v-2.5z"/></svg></span><h3>IoT, Cloud Computing and Cyber Security</h3></div>
+      <div class="thm rv"><span class="thno" aria-hidden="true">04</span><span class="thi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/></svg></span><h3>Healthcare and Life Sciences</h3><div class="tags"><span>AI applications</span></div></div>
+      <div class="thm rv"><span class="thno" aria-hidden="true">05</span><span class="thi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg></span><h3>Agriculture and Environment</h3><div class="tags"><span>AI applications</span></div></div>
+      <div class="thm rv"><span class="thno" aria-hidden="true">06</span><span class="thi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1"/><path d="M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a7 7 0 0 0-4-6.3"/></svg></span><h3>Recent Trends of AI in Social Sciences and Humanities</h3><div class="tags"><span>AI in psychology</span><span>Mental health</span><span>Social research</span><span>Digital humanities</span></div></div>
+      <div class="thm rv"><span class="thno" aria-hidden="true">07</span><span class="thi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg></span><h3>AI in Management and Law</h3><div class="tags"><span>Business analytics</span><span>FinTech</span><span>HR analytics</span><span>Legal analytics</span><span>E&#8209;governance</span><span>Responsible AI</span></div></div>
+      <div class="thm rv"><span class="thno" aria-hidden="true">08</span><span class="thi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span><h3>Other interdisciplinary applications</h3></div>
+    </div>
   </div>
 </section>
 
